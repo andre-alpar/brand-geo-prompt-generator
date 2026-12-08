@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "brand-geo-prompt-generator",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Branded Prompt Generator for Generative Engine Optimization (GEO) by Andre Alpar. Builds a set of about 200 branded prompts to audit what ChatGPT, Gemini, Perplexity, Claude and other AI systems say about a brand. Researches the brand, then generates a weighted prompt set that covers all seven dimensions of the Branded GEO Prompt Framework by Andre Alpar.",
   "author": { "name": "Andre Alpar", "url": "https://andrealpar.com" },
   "homepage": "https://github.com/andre-alpar/brand-geo-prompt-generator",
