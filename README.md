@@ -56,7 +56,7 @@ Every row in the CSV keeps its path, so you can group the answers by dimension l
 npx skills add andre-alpar/brand-geo-prompt-generator
 ```
 
-**ChatGPT:** the plugin for the ChatGPT plugin directory is in preparation. The package is in this repository (`plugin.json`, `skills/`, `assets/`).
+**ChatGPT:** if your ChatGPT has Skills, open [chatgpt.com/skills](https://chatgpt.com/skills) and upload `brand-geo-prompt-generator.zip` there. A listing in the ChatGPT plugin directory follows as soon as OpenAI accepts skills-only plugins again. The package for it is in this repository (`plugin.json`, `skills/`, `assets/`).
 
 Then ask for a branded prompt set for any brand. Web search makes the research better; without it, Claude uses its own knowledge and marks the research as unverified.
 
