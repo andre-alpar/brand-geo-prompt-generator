@@ -1,0 +1,12 @@
+# internal notes (German, contain server paths), not for the public repository
+CLAUDE.md
+START-PROMPT.md
+RESEARCH-BACKEND.md
+# build output: the skill zip is attached to GitHub releases instead
+dist/
+# skill-creator test runs and local tools
+*-workspace/
+node_modules/
+.claude/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,52 @@
+{
+ "prompts": 622,
+ "articles": 77,
+ "shares_percent": {
+  "brand": {
+   "O": 69.3,
+   "C": 7.4,
+   "B": 20.7,
+   "P": 2.6
+  },
+  "steer": {
+   "open": 78.8,
+   "pos": 14.1,
+   "neg": 5.9,
+   "prem": 1.1
+  },
+  "subj": {
+   "HF": 17.6,
+   "VF": 9.2,
+   "ABV": 6.2,
+   "IMG": 12.6,
+   "JDG": 53.5,
+   "CAT": 0.9
+  },
+  "level": {
+   "CO": 10.1,
+   "BR": 71.1,
+   "PL": 12.2,
+   "VA": 6.6
+  },
+  "phase": {
+   "ORI": 20.0,
+   "CON": 66.6,
+   "PUR": 9.5,
+   "USE": 3.9
+  },
+  "occ": {
+   "0": 91.0,
+   "1": 9.0
+  },
+  "per": {
+   "0": 92.9,
+   "1": 7.1
+  },
+  "fmt": {
+   "K": 28.0,
+   "Q": 72.0
+  }
+ },
+ "core_cells_covered": 31,
+ "note": "Subject shares without overview prompts; purchase phase without other stakeholders. occ/per: share of prompts naming one (1) or not (0)."
+}
