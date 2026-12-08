@@ -3,13 +3,13 @@
   "owner": { "name": "Andre Alpar", "url": "https://andrealpar.com" },
   "metadata": {
     "description": "Tools by Andre Alpar for Generative Engine Optimization (GEO)",
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "plugins": [
     {
       "name": "brand-geo-prompt-generator",
       "description": "Branded Prompt Generator for Generative Engine Optimization (GEO). Builds a branded prompt set (about 200 prompts) to audit what AI systems say about a brand, following the Branded GEO Prompt Framework by Andre Alpar.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": { "name": "Andre Alpar", "url": "https://andrealpar.com" },
       "homepage": "https://github.com/andre-alpar/brand-geo-prompt-generator",
       "license": "MIT",

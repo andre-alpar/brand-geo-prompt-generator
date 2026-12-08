@@ -1,6 +1,6 @@
 ---
 name: brand-geo-prompt-generator
-description: Builds a set of branded prompts (prompts that name a brand) to audit what ChatGPT, Gemini, Perplexity, Claude and other AI systems say about a brand, following Andre Alpar's Branded GEO Prompt Framework. Researches the brand (competitors, retailers, occasions, personas, target attributes, product lines, misconceptions), then generates a weighted, fully covering prompt set of about 200 prompts as CSV plus a link to the free web tool. Use this skill whenever someone wants prompts to check or monitor how AI answers about their brand, a brand audit or brand perception check in AI search, branded GEO / AEO / LLM visibility prompts, prompts for an AI visibility or prompt-tracking tool, or asks "what does ChatGPT say about my brand" and needs a systematic prompt list, even if they don't say "branded GEO".
+description: Builds a set of about 200 branded prompts (prompts that name a brand) to audit what ChatGPT, Gemini, Perplexity, Claude and other AI systems say about a brand, following Andre Alpar's Branded GEO Prompt Framework. Researches the brand, then generates a weighted, fully covering prompt set as CSV plus a link to the free web tool. Use it for AI brand audits, branded GEO or AEO prompts, prompt tracking, or when someone asks what ChatGPT says about their brand.
 license: CC BY 4.0 (framework and texts) and MIT (scripts). Credit "Andre Alpar"
 ---
 

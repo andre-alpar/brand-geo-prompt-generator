@@ -97,7 +97,7 @@ const fm = /^---\n([\s\S]*?)\n---/.exec(md.replace(/\r\n/g, '\n'))[1];
 const keys = fm.split('\n').filter(l => /^[a-z-]+:/.test(l)).map(l => l.split(':')[0]);
 assert(keys.every(k => ['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools'].includes(k)), 'only frontmatter keys claude.ai accepts: ' + keys);
 const desc = /^description: (.*)$/m.exec(fm)[1];
-assert(desc.length <= 1024, 'description ≤ 1024 characters (' + desc.length + ')');
+assert(desc.length <= 500, 'description ≤ 500 characters, the limit in ChatGPT Skills (' + desc.length + ')');
 assert.strictEqual(/^name: (.*)$/m.exec(fm)[1], 'brand-geo-prompt-generator');
 for (const ref of ['references/framework.md', 'references/research.md', 'scripts/generate.js']) assert(fs.existsSync(path.join(skill, ref)), ref + ' exists');
 // ---- plugin manifests: ChatGPT / Codex (plugin.json) and Claude Code (marketplace) ----
