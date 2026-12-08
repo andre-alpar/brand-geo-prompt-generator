@@ -1,7 +1,7 @@
 # Researching a brand for the prompt set
 
 The research fills the slots of the prompt templates. Every value is inserted verbatim into sentences such as
-"I'm {persona}. Is {brand} good for {attribute} — for {occasion}?", so the *form* of each value matters as much
+"I'm {persona}. For {occasion}: Is {brand} good for {attribute}?", so the *form* of each value matters as much
 as its content.
 
 ## What to find, and in which form

@@ -14,7 +14,7 @@ says: correct facts, the intended positioning, fair comparisons, no repeated myt
 
 Seven rows; one value per row makes one prompt. Example path for Nike:
 Own · Negative · Judgement · Brand · Consideration · occasion "marathon training" · persona "a beginner runner"
-→ "I'm a beginner runner. What are the downsides of Nike — for marathon training?"
+→ "I'm a beginner runner. For marathon training: What are the downsides of Nike?"
 
 ### Core dimensions (they change *what* is asked)
 
@@ -23,7 +23,7 @@ Own · Negative · Judgement · Brand · Consideration · occasion "marathon tra
 |---|---|---|
 | Own | only the own brand | "What is Nike known for?" |
 | Competitor | only a competitor; the own brand wants to appear in the answer | "What are good alternatives to Adidas?" |
-| Both | own brand and competitor | "Nike or Adidas — which is better?" |
+| Both | own brand and competitor | "Which is better, Nike or Adidas?" |
 | Partner | own brand plus a retailer, marketplace or ecosystem partner | "Is Nike cheaper at Zalando or elsewhere?" |
 
 **2. Steering**
@@ -56,7 +56,7 @@ Fact questions at line and variant level matter because AI answers often mix up 
 Purchase ("I'm about to buy.") · Usage ("I'm already a Nike customer.").
 
 **6. Occasion (optional):** the situation or need that triggers the question, i.e. a category entry point
-("— for marathon training?"). Optional because some brands serve one occasion only.
+("For marathon training: …"). Optional because some brands serve one occasion only.
 
 **7. Persona (optional):** who is asking ("I'm a beginner runner."). Optional because some brands serve everyone.
 

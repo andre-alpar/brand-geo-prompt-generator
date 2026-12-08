@@ -105,7 +105,7 @@
   <div class="wrap">
     <div class="kicker">Branded Prompt Generator for Generative Engine Optimization (GEO) · by Andre Alpar</div>
     <h1>From a brand to a set of branded prompts</h1>
-    <p>Enter a brand, pick what fits, choose a weighting — get a prompt set built on the seven dimensions of the Branded GEO prompt framework.</p>
+    <p>Enter a brand, pick what fits, choose a weighting and get a prompt set built on the seven dimensions of the Branded GEO prompt framework.</p>
     <div class="scope" aria-label="Where this tool sits in the cycle">
       <div class="here">1 Prompt set</div><div>2 Evaluate answers</div><div>3 Target vs. actual</div><div>4 Root causes</div><div>5 Action plan</div><div>6 Implementation</div>
     </div>
@@ -128,20 +128,20 @@
       <button class="ghost" id="exPurina">Load example: Purina</button>
       <button class="ghost" id="pasteBtn">Paste research</button>
     </div>
-    <p class="hint" id="researchNote">Proposals are built in for the two examples. For any other brand, add competitors, partners and the rest yourself — or let your AI assistant research the brand with the free <span class="skilllink">Branded Prompt Generator skill</span> and paste its research here.</p>
+    <p class="hint" id="researchNote">Proposals are built in for the two examples. For any other brand, add competitors, partners and the rest yourself, or let your AI assistant research the brand and paste its research here: with the free <span class="skilllink">Branded Prompt Generator skill</span>, or with the <span class="promptlink">research prompt</span> in any assistant, including the free ChatGPT, Gemini and Perplexity.</p>
     <div id="pastePanel" class="hidden">
-      <label class="f" for="pasteBox">Research from the Branded Prompt Generator skill</label>
+      <label class="f" for="pasteBox">Research from the skill or the research prompt</label>
       <textarea id="pasteBox" rows="7" spellcheck="false" placeholder='{ "brand": "…", "category": "…", "competitors": ["…"], … }  or a link with #p=…'></textarea>
-      <div class="actions"><button id="pasteGo">Import research</button><span class="hint" id="pasteNote">Paste the JSON block or the link the skill gave you. It stays in your browser.</span></div>
+      <div class="actions"><button id="pasteGo">Import research</button><span class="hint" id="pasteNote">Paste the whole answer, the JSON block or the link. It stays in your browser.</span></div>
     </div>
   </section>
 
   <!-- STEP 2 -->
   <section class="step" id="s2">
     <h2><span class="num">2</span> Pick what fits</h2>
-    <p class="lead">Tick the proposals that fit and add your own. Occasions and personas are optional — the tool also works without them.</p>
+    <p class="lead">Tick the proposals that fit and add your own. Occasions and personas are optional. The tool also works without them.</p>
     <div class="groups" id="groups"></div>
-    <label class="check" style="margin-top:12px"><input type="checkbox" id="retail" checked> <span>Partners are retailers — leaves out “partner × attribute → benefit” (a retailer does not change the product)</span></label>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="retail" checked> <span>Partners are retailers: leaves out “partner × attribute → benefit” (a retailer does not change the product)</span></label>
   </section>
 
   <!-- STEP 3 -->
@@ -151,8 +151,8 @@
     <div class="modes" id="modes">
       <button class="mode" data-mode="simple"><b>Super simple</b><span>One path: the most frequent value per row, no occasion, no persona · ≈ 20 prompts</span></button>
       <button class="mode on" data-mode="swm"><b>Simplified weighted model</b><span>One dominant value per row (55%, subject 50%), the rest equal · default</span></button>
-      <button class="mode" data-mode="custom"><b>Individual</b><span>Your own weights per value — set what matters for your brand</span></button>
-      <button class="mode" data-mode="equal"><b>All equal</b><span>No weighting — every value of a row gets the same share</span></button>
+      <button class="mode" data-mode="custom"><b>Individual</b><span>Your own weights per value: set what matters for your brand</span></button>
+      <button class="mode" data-mode="equal"><b>All equal</b><span>No weighting: every value of a row gets the same share</span></button>
     </div>
     <div class="boxwrap"><table class="box" id="box"></table></div>
     <p class="hint" id="boxHint"></p>
@@ -164,14 +164,14 @@
       <div><label class="f" for="perShare">Share with a persona</label><input type="number" id="perShare" min="0" max="100" value="20"><span class="hint">% of prompts, if personas are ticked</span></div>
       <div><label class="check" style="margin-top:24px"><input type="checkbox" id="cover" checked> <span>Cover every meaningful core cell at least once</span></label></div>
     </div>
-    <p class="hint">Why 200? Every meaningful cell of the core cube (4 × 4 × 6 = 96) about twice. 300 instead of 200 buys only 2–4 points of precision per value — run the 200 prompts repeatedly instead.</p>
+    <p class="hint">Why 200? Every meaningful cell of the core cube (4 × 4 × 6 = 96) about twice. 300 instead of 200 buys only 2 to 4 points of precision per value, so run the 200 prompts repeatedly instead.</p>
     <div class="actions"><button id="go">Build prompt set</button><span class="hint" id="goHint"></span></div>
   </section>
 
   <!-- STEP 4 -->
   <section class="step hidden" id="s4">
     <h2><span class="num">4</span> Your prompt set</h2>
-    <p class="lead">Each prompt is one path through the box. Run the set across AI models and repeatedly, then evaluate the answers (steps 2–6 of the cycle).</p>
+    <p class="lead">Each prompt is one path through the box. Run the set across AI models and repeatedly, then evaluate the answers (steps 2 to 6 of the cycle).</p>
     <div class="stats" id="stats"></div>
     <div id="notes"></div>
     <div class="dist" id="dist"></div>
@@ -195,13 +195,13 @@
   const $ = id => document.getElementById(id);
   const GROUPS = [
     ['competitors', 'Competitors', 'For competitor and both-brand prompts', 'proposed'],
-    ['partners', 'Partners and retailers', 'For partner prompts — e.g. where the brand is sold', 'proposed'],
+    ['partners', 'Partners and retailers', 'For partner prompts, e.g. where the brand is sold', 'proposed'],
     ['occasions', 'Occasions', 'Situations that trigger the question', 'optional'],
     ['personas', 'Personas', 'Who is asking', 'optional'],
-    ['attributes', 'Target attributes', 'What the brand wants to be known for — used in attribute → benefit prompts', 'optional'],
+    ['attributes', 'Target attributes', 'What the brand wants to be known for, used in attribute → benefit prompts', 'optional'],
     ['lines', 'Product lines', 'Used at the level “product line”', 'optional'],
     ['variants', 'Variants and models', 'Used at the level “variant”', 'optional'],
-    ['misconceptions', 'Known misconceptions', 'Written as a statement — used in premise prompts', 'optional'],
+    ['misconceptions', 'Known misconceptions', 'Written as a statement, used in premise prompts', 'optional'],
   ];
   const state = { mode: 'swm', custom: JSON.parse(JSON.stringify(SIMPLIFIED_WEIGHTS)), seed: 1, result: null, lists: {} };
   GROUPS.forEach(g => { state.lists[g[0]] = []; });
@@ -247,7 +247,7 @@
   }
   function importPasted() {
     const p = parsePasted($('pasteBox').value);
-    if (!p) { $('pasteNote').textContent = 'That does not look like research from the skill. Paste the whole JSON block (with "brand") or the link.'; return; }
+    if (!p) { $('pasteNote').textContent = 'That does not look like research from the skill or the research prompt. Paste the whole answer with the JSON block (with "brand") or the link.'; return; }
     applyProposals(p);
     $('pastePanel').classList.add('hidden');
   }
@@ -262,6 +262,9 @@
   if (REPO_URL.startsWith('https://')) document.querySelectorAll('.skilllink, #proto').forEach(el => {
     const a = document.createElement('a'); a.href = REPO_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = el.textContent; a.className = el.className; if (el.id) a.id = el.id; el.replaceWith(a);
   });
+  if (REPO_URL.startsWith('https://')) document.querySelectorAll('.promptlink').forEach(el => {
+    const a = document.createElement('a'); a.href = REPO_URL + '/blob/main/prompts/research-prompt.md'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = el.textContent; el.replaceWith(a);
+  });
   function research() {
     const b = $('brand').value.trim();
     if (!b) { $('brand').focus(); return; }
@@ -270,7 +273,7 @@
     setLists(s);
     $('researchNote').textContent = s.known
       ? 'Proposals loaded from example data for “' + b + '” (simulated research). Tick what fits, add what is missing.'
-      : 'No built-in data for “' + b + '” — generic occasions and personas proposed. Add competitors, partners and the rest yourself, or let the Claude skill research the brand and send the results back here.';
+      : 'No built-in data for “' + b + '”, so generic occasions and personas proposed. Add competitors, partners and the rest yourself, or let your AI assistant research the brand with the skill or the research prompt and paste the result under “Paste research”.';
     $('s2').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   $('research').onclick = research;
@@ -303,7 +306,7 @@
     });
     $('box').innerHTML = h;
     $('box').querySelectorAll('input').forEach(inp => inp.oninput = () => { state.custom[inp.dataset.d][inp.dataset.k] = Math.max(0, +inp.value || 0); updateSums(); });
-    $('boxHint').textContent = mode === 'simple' ? 'One path through the box — tests 1 of 96 core cells. A fast start; everything else can follow.'
+    $('boxHint').textContent = mode === 'simple' ? 'One path through the box: tests 1 of 96 core cells. A fast start; everything else can follow.'
       : mode === 'swm' ? 'Simplified weighted model: the most frequent value in published prompts gets 55% (subject: judgement 50%), the other values share the rest equally. Every row adds up to 100%.'
       : mode === 'custom' ? 'Set your own shares per value. Rows that do not add up to 100% are scaled. Tip: keep every value at 10% or more. “study” = share in 730 published customer prompts, for orientation only.'
       : 'Every value of a row gets the same share.';
@@ -350,7 +353,7 @@
       [n, 'prompts'], [r.mode === 'simple' || r.cfg.mode === 'simple' ? '1 / 96' : r.covered + ' / ' + r.cells, 'core cells covered'],
       [occ, 'with an occasion'], [per, 'with a persona'],
     ].map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
-    const notes = r.notes.slice(); if (uniq < n) notes.push((n - uniq) + ' prompts repeat the wording of another prompt — add more competitors, partners, lines or attributes for more variety.');
+    const notes = r.notes.slice(); if (uniq < n) notes.push((n - uniq) + ' prompts repeat the wording of another prompt. Add more competitors, partners, lines or attributes for more variety.');
     $('notes').innerHTML = notes.length ? `<div class="notes">${notes.map(esc).join('<br>')}</div>` : '';
     const a = achieved(P);
     $('dist').innerHTML = DIM_KEYS.map(d => `<div><h4>${DIMS[d].label}</h4>${DIMS[d].vals.map(([k, l]) => {

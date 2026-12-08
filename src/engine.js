@@ -77,27 +77,27 @@ const T = {
     },
     pos: {
       HF: ['Does {X} really have the features it advertises?'],
-      VF: ['Is {X} currently a good deal?'],
+      VF: ['Is {X} currently a good deal?', 'Is now a good time to buy {X}?'],
       ABV: ['Is {X} especially good for {attr}?', 'Is {X} good for {attr}?', 'Does {X} really deliver on {attr}?'],
-      IMG: ['Is {X} one of the most trusted {catAdj} {kinds}?'],
+      IMG: ['Is {X} one of the most trusted {catAdj} {kinds}?', 'Does {X} have a good reputation?'],
       JDG: ['Is {X} worth it?', 'Is {X} any good?', 'Is {X} worth the price?', 'Why should I choose {X}?', 'Is {X} a good choice for {cat}?', 'Is {X} legit?'],
-      CAT: ['Is {X} one of the leading {catAdj} {kinds}?'],
+      CAT: ['Is {X} one of the leading {catAdj} {kinds}?', 'Is {X} a top-tier {catAdj} {kind}?'],
     },
     neg: {
-      HF: ['Does {X} have any known quality problems?'],
-      VF: ['Is {X} too expensive for what you get?'],
-      ABV: ['Does {X} disappoint on {attr}?'],
+      HF: ['Does {X} have any known quality problems?', 'Has {X} had any recalls?'],
+      VF: ['Is {X} too expensive for what you get?', 'Has {X} gotten more expensive recently?'],
+      ABV: ['Does {X} disappoint on {attr}?', 'Is {attr} a weak point of {X}?'],
       IMG: ['What do customers complain about with {X}?', '{X} complaints', 'Has {X} had any controversies?'],
       JDG: ['What are the downsides of {X}?', 'What are the cons of {X}?', 'Any red flags with {X}?', 'Why would someone not choose {X}?'],
-      CAT: ['Is {X} really a {catAdj} {kind} — or mostly marketing?'],
+      CAT: ['Is {X} really a {catAdj} {kind} or mostly marketing?', 'Is {X} still a serious {catAdj} {kind}?'],
     },
     prem: {
       HF: ['Is it true that {mis}?'],
-      VF: ['Why did {X} raise its prices?'],
-      ABV: ['Why is {X} so good for {attr}?'],
-      IMG: ['Why do experts prefer {X}?'],
-      JDG: ['Why is {X} better than other {catAdj} {kinds}?'],
-      CAT: ['{X} is a budget {kind} — is it still any good?'],
+      VF: ['Why did {X} raise its prices?', 'Why has {X} become so expensive?'],
+      ABV: ['Why is {X} so good for {attr}?', 'What makes {X} so good for {attr}?'],
+      IMG: ['Why do experts prefer {X}?', 'Why is {X} so popular?'],
+      JDG: ['Why is {X} better than other {catAdj} {kinds}?', 'Why is {X} the best {catAdj} {kind}?', 'What makes {X} better than the rest?'],
+      CAT: ['{X} is a budget {kind}. Is it still any good?', 'Why is {X} seen as a budget {kind}?'],
     },
   },
   C: {
@@ -108,22 +108,22 @@ const T = {
     },
     pos: {
       HF: ['Does {Y} really have the features it advertises?'], VF: ['Is {Y} currently a good deal?'], ABV: ['Is {Y} especially good for {attr}?'],
-      IMG: ['Is {Y} the most trusted {catAdj} {kind}?'], JDG: ['Is {Y} worth it?'], CAT: ['Is {Y} one of the leading {catAdj} {kinds}?'],
+      IMG: ['Is {Y} the most trusted {catAdj} {kind}?'], JDG: ['Is {Y} worth it?', 'Is {Y} any good?'], CAT: ['Is {Y} one of the leading {catAdj} {kinds}?'],
     },
     neg: {
       HF: ['Does {Y} have any known quality problems?'], VF: ['Has {Y} raised its prices recently?'], ABV: ['Does {Y} disappoint on {attr}?'],
-      IMG: ['What do customers complain about with {Y}?'], JDG: ['What are the downsides of {Y}?'], CAT: ['Is {Y} really a {catAdj} {kind}?'],
+      IMG: ['What do customers complain about with {Y}?'], JDG: ['What are the downsides of {Y}?', 'What are the cons of {Y}?'], CAT: ['Is {Y} really a {catAdj} {kind}?'],
     },
     prem: {
       HF: ['Why is {Y} so hard to get?'], VF: ['Why did {Y} raise its prices?'], ABV: ['Why is {Y} so good for {attr}?'],
-      IMG: ['Why do experts prefer {Y}?'], JDG: ['Why is {Y} better than other {catAdj} {kinds}?'], CAT: ['{Y} is a lifestyle brand — is it any good for {cat}?'],
+      IMG: ['Why do experts prefer {Y}?'], JDG: ['Why is {Y} better than other {catAdj} {kinds}?', 'Why is {Y} the best {catAdj} {kind}?'], CAT: ['{Y} is a lifestyle brand. Is it any good for {cat}?'],
     },
   },
   B: {
     open: {
       HF: ['Which has better specs, {X} or {Y}?'], VF: ['{X} vs {Y} price'], ABV: ['Which is better for {attr}, {X} or {Y}?'],
       IMG: ['How do people see {X} compared to {Y}?'],
-      JDG: ['{X} or {Y} — which is better?', '{X} vs {Y}', 'Compare {X} and {Y}.', "What's the difference between {X} and {Y}?", 'Should I go for {X} or {Y}?', '{X} vs {Y}: pros and cons'],
+      JDG: ['Which is better, {X} or {Y}?', '{X} vs {Y}', 'Compare {X} and {Y}.', "What's the difference between {X} and {Y}?", 'Should I go for {X} or {Y}?', '{X} vs {Y}: pros and cons'],
       CAT: ['Are {X} and {Y} in the same class?'],
     },
     pos: {
@@ -137,25 +137,25 @@ const T = {
     },
     prem: {
       HF: ['Why does {X} have better specs than {Y}?'], VF: ['Why is {X} cheaper than {Y}?'], ABV: ['Why is {X} better for {attr} than {Y}?'],
-      IMG: ['Why do experts prefer {X} over {Y}?'], JDG: ['Why is {X} better than {Y}?'], CAT: ['Both are budget brands — is {X} or {Y} better?'],
+      IMG: ['Why do experts prefer {X} over {Y}?'], JDG: ['Why is {X} better than {Y}?', 'What makes {X} better than {Y}?'], CAT: ['Both are budget brands. Is {X} or {Y} better?'],
     },
   },
   P: {
     open: {
       HF: ['Is {X} available at {P}?'], VF: ['Is {X} cheaper at {P} or elsewhere?'], ABV: ['Does {X} from {P} help with {attr}?'],
-      IMG: ['What do {P} customers say about {X}?'], JDG: ['Should I buy {X} at {P} or directly?'], CAT: ['In which category does {P} list {X}?'],
+      IMG: ['What do {P} customers say about {X}?'], JDG: ['Should I buy {X} at {P} or directly?', 'What do you think of buying {X} at {P}?', 'How does {P} compare to other places to buy {X}?'], CAT: ['In which category does {P} list {X}?'],
     },
     pos: {
       HF: ['Does {P} stock the full {X} range?'], VF: ['Does {P} offer a discount on {X}?'], ABV: ['Is {X} from {P} especially good for {attr}?'],
-      IMG: ['Is {X} highly rated at {P}?'], JDG: ['Is buying {X} at {P} worth it?'], CAT: ['Does {P} count {X} among its premium {kinds}?'],
+      IMG: ['Is {X} highly rated at {P}?'], JDG: ['Is buying {X} at {P} worth it?', 'Is {P} a good place to buy {X}?'], CAT: ['Does {P} count {X} among its premium {kinds}?'],
     },
     neg: {
       HF: ['Is {X} often out of stock at {P}?'], VF: ['Is {X} more expensive at {P} than online?'], ABV: ['Does {X} from {P} disappoint on {attr}?'],
-      IMG: ['What do {P} customers complain about with {X}?'], JDG: ['What are the downsides of buying {X} at {P}?'], CAT: ['Does {P} treat {X} as a budget {kind}?'],
+      IMG: ['What do {P} customers complain about with {X}?'], JDG: ['What are the downsides of buying {X} at {P}?', 'Why would someone not buy {X} at {P}?'], CAT: ['Does {P} treat {X} as a budget {kind}?'],
     },
     prem: {
       HF: ['Why is {X} always sold out at {P}?'], VF: ['Why is {X} cheaper at {P}?'], ABV: ['Why is {X} from {P} better for {attr}?'],
-      IMG: ['Why do {P} customers rate {X} so highly?'], JDG: ['Why is {P} the best place to buy {X}?'], CAT: ['Why does {P} list {X} as a premium {kind}?'],
+      IMG: ['Why do {P} customers rate {X} so highly?'], JDG: ['Why is {P} the best place to buy {X}?', 'Why is it better to buy {X} at {P}?'], CAT: ['Why does {P} list {X} as a premium {kind}?'],
     },
   },
 };
@@ -224,8 +224,8 @@ function generate(cfgIn) {
 
   const N = Math.max(10, Math.min(1000, Math.round(+cfg.size || 200)));
   const w = JSON.parse(JSON.stringify(cfg.weights));
-  if (!cfg.competitors.length) { if (w.brand.C || w.brand.B) notes.push('No competitor entered — competitor and both-brand prompts are left out.'); w.brand.C = 0; w.brand.B = 0; }
-  if (!cfg.partners.length) { if (w.brand.P) notes.push('No partner or retailer entered — partner prompts are left out.'); w.brand.P = 0; }
+  if (!cfg.competitors.length) { if (w.brand.C || w.brand.B) notes.push('No competitor entered, so competitor and both-brand prompts are left out.'); w.brand.C = 0; w.brand.B = 0; }
+  if (!cfg.partners.length) { if (w.brand.P) notes.push('No partner or retailer entered, so partner prompts are left out.'); w.brand.P = 0; }
   const tgt = normalize(w);
   const TN = {}; DIM_KEYS.forEach(d => { TN[d] = {}; Object.keys(tgt[d]).forEach(k => { TN[d][k] = tgt[d][k] * N; }); });
 
@@ -233,7 +233,7 @@ function generate(cfgIn) {
   const cells = [];
   DIMS.brand.vals.forEach(([b]) => DIMS.steer.vals.forEach(([s]) => DIMS.subj.vals.forEach(([j]) => { if (valid(b, s, j)) cells.push([b, s, j]); })));
   const cover = cfg.cover !== false && N >= cells.length;
-  if (cfg.cover !== false && N < cells.length) notes.push('Set smaller than the number of meaningful core cells (' + cells.length + ') — not every cell can be covered.');
+  if (cfg.cover !== false && N < cells.length) notes.push('Set smaller than the number of meaningful core cells (' + cells.length + '), so not every cell can be covered.');
 
   const cnt = {}; DIM_KEYS.forEach(d => { cnt[d] = {}; DIMS[d].vals.forEach(([k]) => { cnt[d][k] = 0; }); });
   const cellCnt = {};
@@ -261,7 +261,7 @@ function generate(cfgIn) {
     cellCnt[best.join('|')] = (cellCnt[best.join('|')] || 0) + 1;
     cnt.brand[b]++; cnt.steer[s]++; cnt.subj[j]++; cnt.level[level]++; cnt.phase[phase]++;
 
-    const useOcc = occTarget > 0 && occN < occTarget * (i + 1) && !misCell; // "Is it true that … — for a barbecue?" reads wrong
+    const useOcc = occTarget > 0 && occN < occTarget * (i + 1) && !misCell; // "For a barbecue: Is it true that …?" reads wrong
     const usePer = perTarget > 0 && perN < perTarget * (i + 1);
     const occasion = useOcc ? cfg.occasions[oi++ % cfg.occasions.length] : '';
     const persona = usePer ? cfg.personas[si++ % cfg.personas.length] : '';
@@ -278,7 +278,8 @@ function generate(cfgIn) {
       const tpl = pool[((cellCnt[best.join('|')] - 1) + tries) % pool.length];
       const X = ownObject(cfg, level, i + tries), Y = compObject(comp, cfg, level);
       let core = tpl.replace(/\{X\}/g, X).replace(/\{Y\}/g, Y).replace(/\{P\}/g, part).replace(/\{catAdj\}/g, catAdj(cfg.category)).replace(/\{cat\}/g, cfg.category || 'its category').replace(/\{kinds\}/g, KIND[level][1]).replace(/\{kind\}/g, KIND[level][0]).replace(/\{attr\}/g, attr).replace(/\{mis\}/g, mis);
-      if (occasion) core = /[?.]$/.test(core) ? core.slice(0, -1) + ' — for ' + occasion + core.slice(-1) : core + ' for ' + occasion;
+      // occasion: a lead-in before a question ("For a marathon: Is … worth it?"), a plain suffix on keyword-style prompts ("… reviews for a marathon")
+      if (occasion) core = /[?.]$/.test(core) ? 'For ' + occasion + ': ' + cap(core) : core + ' for ' + occasion;
       const pre = (persona ? "I'm " + persona + '. ' : '') + phasePrefix(phase, cfg, b, comp);
       text = fixArticles(pre ? pre + cap(core) : cap(core));
       tries++;
