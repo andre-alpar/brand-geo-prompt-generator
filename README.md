@@ -19,6 +19,7 @@ All ways to use it are free:
 | **Claude Code plugin** | Same skill, in Claude Code | Your own Claude plan |
 | **ChatGPT and Codex plugin** | Same skill, packaged for the ChatGPT / Codex plugin directory (listing follows). In the ChatGPT chat, where plugin scripts do not run, it hands the research to the web tool to build the CSV. | Your own ChatGPT plan |
 | **Other agents** (Cursor, GitHub Copilot and others with Agent Skills support) | Same skill via `npx skills add` | Your own agent |
+| **[Research prompt](prompts/research-prompt.md)** (any ChatGPT, Gemini, Perplexity, Copilot and others) | One prompt to copy, nothing to install. Your assistant researches the brand and returns a JSON block that you paste into the web tool. | Your own assistant, also on free plans |
 
 ## Example
 
@@ -56,7 +57,9 @@ Every row in the CSV keeps its path, so you can group the answers by dimension l
 npx skills add andre-alpar/brand-geo-prompt-generator
 ```
 
-**ChatGPT:** if your ChatGPT has Skills, open [chatgpt.com/skills](https://chatgpt.com/skills) and upload `brand-geo-prompt-generator.zip` there. A listing in the ChatGPT plugin directory follows as soon as OpenAI accepts skills-only plugins again. The package for it is in this repository (`plugin.json`, `skills/`, `assets/`).
+**ChatGPT:** if your ChatGPT has Skills, open [chatgpt.com/skills](https://chatgpt.com/skills) and upload `brand-geo-prompt-generator.zip` there. Without Skills, use the research prompt below. A listing in the ChatGPT plugin directory follows as soon as OpenAI accepts skills-only plugins again. The package for it is in this repository (`plugin.json`, `skills/`, `assets/`).
+
+**Any AI assistant, nothing to install** (ChatGPT on any plan, Gemini, Perplexity, Copilot and others): copy the [research prompt](prompts/research-prompt.md), fill in your brand and paste it into your assistant. It researches the brand and returns a JSON block. In the [web tool](https://andrealpar.com/brand-geo-prompt-generator/) click **Paste research**, paste the answer and build the set.
 
 Then ask for a branded prompt set for any brand. Web search makes the research better; without it, Claude uses its own knowledge and marks the research as unverified.
 
@@ -116,6 +119,7 @@ skills/brand-geo-prompt-generator/   the skill (SKILL.md, references, scripts): 
 plugin.json                          plugin manifest for ChatGPT / Codex (Agent Plugins format)
 .claude-plugin/marketplace.json      Claude Code marketplace (/plugin marketplace add)
 assets/logo.svg                      plugin icon
+prompts/research-prompt.md           research prompt for any AI assistant; its JSON goes into the web tool
 src/engine.js                        generator logic (dimensions, weights, templates, CSV, hand-over link)
 src/ui.html                          web tool interface; build.js inserts the engine
 public/index.html                    built web tool: one self-contained file, no external requests
