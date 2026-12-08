@@ -4,7 +4,7 @@
 
 *By [Andre Alpar](https://andrealpar.com) · built on the open [Agent Skills](https://agentskills.io) standard*
 
-> This tool accompanies an upcoming article on [Search Engine Journal](https://www.searchenginejournal.com/) (SEJ). The link to the article follows here as soon as it is live.
+> This tool accompanies an upcoming article on [Search Engine Journal](https://www.searchenginejournal.com/) (SEJ) about the framework and the study behind it. The link follows here as soon as it is live. You can also give the article to your own AI assistant and adapt the framework your own way.
 
 **Find out what ChatGPT, Gemini, Perplexity and Claude say about your brand, with a systematic set of about 200 branded prompts instead of a handful of guesses.**
 
@@ -85,7 +85,7 @@ A prompt is one path through a morphological box with seven rows.
 
 **Weighting modes**
 
-- **Best practice** (default): one dominant value per row gets 55 %, the others 15 % each. In the subject row, judgement gets 50 % and the others 10 % each. Every meaningful core cell is covered.
+- **Simplified weighted model** (default): one dominant value per row gets 55 %, the others 15 % each. In the subject row, judgement gets 50 % and the others 10 % each. Every meaningful core cell is covered.
 - **Super simple:** one path only (own · open · judgement · brand · consideration), about 20 prompts, a quick start.
 - **All equal:** every value the same share.
 - **Individual** (web tool): set your own weights. The shares from the study are shown for orientation.
@@ -94,18 +94,9 @@ A prompt is one path through a morphological box with seven rows.
 
 ## The study behind it
 
-The framework comes out of a pilot study of **622 branded prompts published in 77 articles** (02.01.2024 to 03.12.2026). The published prompts lean heavily one way:
+The framework comes out of a study of branded prompts that were published as examples in articles about AI visibility, prompt tracking and reputation management. Most of them ask the same kind of question: about the own brand, open, asking for a judgement, about the brand as a whole, before the purchase. Together they use only about a third of the 96 core cells. The generator exists to cover the rest.
 
-- own brand 69 %
-- open 79 %
-- judgement 54 %
-- brand level 71 %
-- consideration 67 %
-
-Together they use only **31 of the 96 core cells**. The generator exists to cover the other 65.
-
-- [`data/published-prompts.csv`](data/published-prompts.csv) has all 622 prompts, coded on all seven dimensions, with source, date and URL.
-- [`data/study-shares.json`](data/study-shares.json) has the shares per dimension.
+The study itself will be in the article on Search Engine Journal.
 
 ## The full cycle
 
@@ -128,7 +119,7 @@ assets/logo.svg                      plugin icon
 src/engine.js                        generator logic (dimensions, weights, templates, CSV, hand-over link)
 src/ui.html                          web tool interface; build.js inserts the engine
 public/index.html                    built web tool: one self-contained file, no external requests
-data/                                study data
+data/                                study shares per dimension
 tests/engine.test.js                 tests
 ```
 
@@ -144,8 +135,6 @@ Ideas, better templates or a translation of the templates? Issues and pull reque
 ## License and credit
 
 - Code: [MIT](LICENSE).
-- Framework, texts and study coding: [CC BY 4.0](LICENSE-CC-BY-4.0.md).
-
-The prompts in `data/published-prompts.csv` are quoted from the articles linked in each row and remain with their authors.
+- Framework and texts: [CC BY 4.0](LICENSE-CC-BY-4.0.md).
 
 Please credit: **Branded GEO Prompt Framework by Andre Alpar** ([andrealpar.com](https://andrealpar.com)).

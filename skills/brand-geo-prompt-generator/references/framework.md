@@ -71,7 +71,7 @@ Purchase ("I'm about to buy.") · Usage ("I'm already a Nike customer.").
 
 | Mode | What it does |
 |---|---|
-| Best practice (default) | per row one dominant value gets 55 % and the others 15 % each; subject: judgement 50 %, the other five 10 % each. Every row adds up to 100 %. |
+| Simplified weighted model (default) | per row one dominant value gets 55 % and the others 15 % each; subject: judgement 50 %, the other five 10 % each. Every row adds up to 100 %. |
 | Super simple | one path only (own · open · judgement · brand · consideration), no occasion, no persona, about 20 prompts. A quick first step. |
 | Individual | own weights per value, e.g. more premise prompts if a known misconception exists. Available in the web tool. |
 | All equal | every value of a row gets the same share. |
@@ -80,10 +80,11 @@ Rule of thumb: give every value at least 10 %, otherwise whole areas stay unseen
 
 ## What published prompt lists do (pilot study)
 
-622 published branded prompts from 77 articles (02.01.2024–03.12.2026), coded along the framework:
-own brand 69 %, open 79 %, judgement 54 %, brand level 71 %, consideration 67 %. Only 31 of the 96 core cells
+802 published branded prompts from 115 articles (02.01.2024–03.12.2026), coded along the framework. Shares refer to the
+730 customer prompts (33 applicant and 39 investor prompts are counted separately):
+own brand 70 %, open 77 %, judgement 53 %, brand level 69 %, consideration 67 %. Only 34 of the 96 core cells
 appear at all; negative and premise prompts are rare (6 % and 1 %). Most empty cells are not meaningless:
-nobody asked them. The best-practice weighting takes the study as inspiration but deliberately gives the
+nobody asked them. The simplified weighted model takes the study as inspiration but deliberately gives the
 neglected values room.
 
 ## Where the prompt set fits: the cycle

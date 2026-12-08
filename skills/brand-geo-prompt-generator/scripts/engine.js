@@ -11,13 +11,13 @@ const DIM_KEYS = ['brand', 'steer', 'subj', 'level', 'phase'];
 const LABEL = {};
 DIM_KEYS.forEach(d => DIMS[d].vals.forEach(([k, l]) => { LABEL[d + ':' + k] = l; }));
 
-// Pilot study: 622 published branded prompts from 77 articles (shares in %)
+// Pilot study: 802 published branded prompts from 115 articles; shares in % of the 730 customer prompts
 const STUDY = {
-  brand: { O: 69, C: 7, B: 21, P: 3 }, steer: { open: 79, pos: 14, neg: 6, prem: 1 },
-  subj: { HF: 18, VF: 9, ABV: 6, IMG: 13, JDG: 54, CAT: 1 }, level: { CO: 10, BR: 71, PL: 12, VA: 7 },
-  phase: { ORI: 20, CON: 67, PUR: 10, USE: 4 },
+  brand: { O: 70, C: 7, B: 21, P: 2 }, steer: { open: 77, pos: 16, neg: 6, prem: 1 },
+  subj: { HF: 18, VF: 9, ABV: 7, IMG: 12, JDG: 53, CAT: 1 }, level: { CO: 11, BR: 69, PL: 14, VA: 6 },
+  phase: { ORI: 20, CON: 67, PUR: 9, USE: 4 },
 };
-const BEST_PRACTICE = {
+const SIMPLIFIED_WEIGHTS = {
   brand: { O: 55, C: 15, B: 15, P: 15 }, steer: { open: 55, pos: 15, neg: 15, prem: 15 },
   subj: { HF: 10, VF: 10, ABV: 10, IMG: 10, JDG: 50, CAT: 10 }, level: { CO: 15, BR: 55, PL: 15, VA: 15 },
   phase: { ORI: 15, CON: 55, PUR: 15, USE: 15 },
@@ -353,4 +353,4 @@ function toCSV(prompts) {
   const head = ['#', 'Prompt', 'Brand in prompt', 'Steering', 'Subject', 'Level', 'Purchase phase', 'Occasion', 'Persona'];
   return [head.map(q).join(',')].concat(prompts.map((p, i) => [i + 1, p.text, LABEL['brand:' + p.brand], LABEL['steer:' + p.steer], LABEL['subj:' + p.subj], LABEL['level:' + p.level], LABEL['phase:' + p.phase], p.occasion || 'none', p.persona || 'none'].map(q).join(','))).join('\r\n');
 }
-if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, BEST_PRACTICE, equalWeights, suggest, generate, achieved, toCSV, LABEL, T, sanitizeProposals, encodeShare, decodeShare, shareURL, TOOL_URL, PROPOSAL_LISTS };
+if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, SIMPLIFIED_WEIGHTS, equalWeights, suggest, generate, achieved, toCSV, LABEL, T, sanitizeProposals, encodeShare, decodeShare, shareURL, TOOL_URL, PROPOSAL_LISTS };

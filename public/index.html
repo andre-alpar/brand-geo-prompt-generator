@@ -150,7 +150,7 @@
     <p class="lead">How should the prompts be spread over the values of each dimension?</p>
     <div class="modes" id="modes">
       <button class="mode" data-mode="simple"><b>Super simple</b><span>One path: the most frequent value per row, no occasion, no persona · ≈ 20 prompts</span></button>
-      <button class="mode on" data-mode="bp"><b>Best practice</b><span>One dominant value per row (55%, subject 50%), the rest equal · default</span></button>
+      <button class="mode on" data-mode="swm"><b>Simplified weighted model</b><span>One dominant value per row (55%, subject 50%), the rest equal · default</span></button>
       <button class="mode" data-mode="custom"><b>Individual</b><span>Your own weights per value — set what matters for your brand</span></button>
       <button class="mode" data-mode="equal"><b>All equal</b><span>No weighting — every value of a row gets the same share</span></button>
     </div>
@@ -185,7 +185,7 @@
     <div class="list"><table class="prompts" id="list"></table></div>
   </section>
 </main>
-<footer>Built on the Branded GEO prompt framework by Andre Alpar · Example brands are used only as examples; the prompts are questions, not claims. · Shares and the best-practice weighting draw on a pilot study of 622 published branded prompts from 77 articles.</footer>
+<footer>Built on the Branded GEO prompt framework by Andre Alpar · Example brands are used only as examples; the prompts are questions, not claims. · Shares and the simplified weighted model draw on a pilot study of 802 published branded prompts from 115 articles (shares: 730 customer prompts).</footer>
 
 <script>
 // ===== Branded GEO prompt-set engine (pure logic, no DOM) =====
@@ -200,13 +200,13 @@ const DIM_KEYS = ['brand', 'steer', 'subj', 'level', 'phase'];
 const LABEL = {};
 DIM_KEYS.forEach(d => DIMS[d].vals.forEach(([k, l]) => { LABEL[d + ':' + k] = l; }));
 
-// Pilot study: 622 published branded prompts from 77 articles (shares in %)
+// Pilot study: 802 published branded prompts from 115 articles; shares in % of the 730 customer prompts
 const STUDY = {
-  brand: { O: 69, C: 7, B: 21, P: 3 }, steer: { open: 79, pos: 14, neg: 6, prem: 1 },
-  subj: { HF: 18, VF: 9, ABV: 6, IMG: 13, JDG: 54, CAT: 1 }, level: { CO: 10, BR: 71, PL: 12, VA: 7 },
-  phase: { ORI: 20, CON: 67, PUR: 10, USE: 4 },
+  brand: { O: 70, C: 7, B: 21, P: 2 }, steer: { open: 77, pos: 16, neg: 6, prem: 1 },
+  subj: { HF: 18, VF: 9, ABV: 7, IMG: 12, JDG: 53, CAT: 1 }, level: { CO: 11, BR: 69, PL: 14, VA: 6 },
+  phase: { ORI: 20, CON: 67, PUR: 9, USE: 4 },
 };
-const BEST_PRACTICE = {
+const SIMPLIFIED_WEIGHTS = {
   brand: { O: 55, C: 15, B: 15, P: 15 }, steer: { open: 55, pos: 15, neg: 15, prem: 15 },
   subj: { HF: 10, VF: 10, ABV: 10, IMG: 10, JDG: 50, CAT: 10 }, level: { CO: 15, BR: 55, PL: 15, VA: 15 },
   phase: { ORI: 15, CON: 55, PUR: 15, USE: 15 },
@@ -542,7 +542,7 @@ function toCSV(prompts) {
   const head = ['#', 'Prompt', 'Brand in prompt', 'Steering', 'Subject', 'Level', 'Purchase phase', 'Occasion', 'Persona'];
   return [head.map(q).join(',')].concat(prompts.map((p, i) => [i + 1, p.text, LABEL['brand:' + p.brand], LABEL['steer:' + p.steer], LABEL['subj:' + p.subj], LABEL['level:' + p.level], LABEL['phase:' + p.phase], p.occasion || 'none', p.persona || 'none'].map(q).join(','))).join('\r\n');
 }
-if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, BEST_PRACTICE, equalWeights, suggest, generate, achieved, toCSV, LABEL, T, sanitizeProposals, encodeShare, decodeShare, shareURL, TOOL_URL, PROPOSAL_LISTS };
+if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, SIMPLIFIED_WEIGHTS, equalWeights, suggest, generate, achieved, toCSV, LABEL, T, sanitizeProposals, encodeShare, decodeShare, shareURL, TOOL_URL, PROPOSAL_LISTS };
 
 </script>
 <script>
@@ -558,7 +558,7 @@ if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, BES
     ['variants', 'Variants and models', 'Used at the level “variant”', 'optional'],
     ['misconceptions', 'Known misconceptions', 'Written as a statement — used in premise prompts', 'optional'],
   ];
-  const state = { mode: 'bp', custom: JSON.parse(JSON.stringify(BEST_PRACTICE)), seed: 1, result: null, lists: {} };
+  const state = { mode: 'swm', custom: JSON.parse(JSON.stringify(SIMPLIFIED_WEIGHTS)), seed: 1, result: null, lists: {} };
   GROUPS.forEach(g => { state.lists[g[0]] = []; });
 
   // ---- step 2: chip groups ----
@@ -635,7 +635,7 @@ if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, BES
   $('exPurina').onclick = () => { $('brand').value = 'Purina'; $('category').value = ''; research(); };
 
   // ---- step 3: weighting ----
-  function weightsFor(mode) { return mode === 'bp' ? BEST_PRACTICE : mode === 'equal' ? equalWeights() : mode === 'custom' ? state.custom : null; }
+  function weightsFor(mode) { return mode === 'swm' ? SIMPLIFIED_WEIGHTS : mode === 'equal' ? equalWeights() : mode === 'custom' ? state.custom : null; }
   function renderBox() {
     const mode = state.mode, w = weightsFor(mode), cls = { brand: 'core', steer: 'core', subj: 'core', level: 'ctx', phase: 'ctx' };
     let h = '';
@@ -649,7 +649,7 @@ if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, BES
         } else if (mode === 'custom') {
           h += `<td><div class="v">${l}</div><input type="number" min="0" max="100" step="5" value="${w[d][k]}" data-d="${d}" data-k="${k}" aria-label="${DIMS[d].label}: ${l}"><div class="hint">study ${STUDY[d][k] < 1 ? '<1' : STUDY[d][k]}%</div></td>`;
         } else {
-          const dom = Math.max(...vals.map(([kk]) => w[d][kk])) === w[d][k] && mode === 'bp';
+          const dom = Math.max(...vals.map(([kk]) => w[d][kk])) === w[d][k] && mode === 'swm';
           h += `<td class="${dom ? 'dom' : ''}"><div class="v">${l}</div><div class="p">${Math.round(w[d][k])}%</div></td>`;
         }
       });
@@ -659,8 +659,8 @@ if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, BES
     $('box').innerHTML = h;
     $('box').querySelectorAll('input').forEach(inp => inp.oninput = () => { state.custom[inp.dataset.d][inp.dataset.k] = Math.max(0, +inp.value || 0); updateSums(); });
     $('boxHint').textContent = mode === 'simple' ? 'One path through the box — tests 1 of 96 core cells. A fast start; everything else can follow.'
-      : mode === 'bp' ? 'Best practice: the most frequent value in published prompts gets 55% (subject: judgement 50%), the other values share the rest equally. Every row adds up to 100%.'
-      : mode === 'custom' ? 'Set your own shares per value. Rows that do not add up to 100% are scaled. Tip: keep every value at 10% or more. “study” = share in 622 published prompts, for orientation only.'
+      : mode === 'swm' ? 'Simplified weighted model: the most frequent value in published prompts gets 55% (subject: judgement 50%), the other values share the rest equally. Every row adds up to 100%.'
+      : mode === 'custom' ? 'Set your own shares per value. Rows that do not add up to 100% are scaled. Tip: keep every value at 10% or more. “study” = share in 730 published customer prompts, for orientation only.'
       : 'Every value of a row gets the same share.';
     $('settings').classList.toggle('hidden', mode === 'simple');
   }
@@ -684,7 +684,7 @@ if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, BES
     if (!brand) { $('goHint').textContent = 'Enter a brand first (step 1).'; $('brand').focus(); return; }
     $('goHint').textContent = '';
     const cfg = {
-      brand, category: $('category').value.trim(), mode: state.mode, weights: weightsFor(state.mode) || BEST_PRACTICE,
+      brand, category: $('category').value.trim(), mode: state.mode, weights: weightsFor(state.mode) || SIMPLIFIED_WEIGHTS,
       size: $('size').value === 'custom' ? +$('sizeCustom').value : +$('size').value,
       occShare: +$('occShare').value, perShare: +$('perShare').value, cover: $('cover').checked, partnersAreRetailers: $('retail').checked, seed: state.seed,
     };

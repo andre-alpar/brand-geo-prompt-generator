@@ -56,7 +56,7 @@ node "<skill-folder>/scripts/generate.js" proposals.json --out "<brand>-branded-
 
 Quote the paths: skill folders and working folders often contain spaces.
 
-Defaults: best-practice weighting, 200 prompts, 25 % of prompts with an occasion, 20 % with a persona,
+Defaults: simplified weighted model, 200 prompts, 25 % of prompts with an occasion, 20 % with a persona,
 every meaningful core cell covered. Options, only when the user asks for them:
 - `--mode simple`: about 20 prompts on the most common path, as a quick first step
 - `--mode equal`: no weighting

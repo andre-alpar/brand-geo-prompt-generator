@@ -7,8 +7,8 @@ const base = { brand: 'Nike', category: s.category, competitors: s.competitors.s
   occasions: s.occasions.slice(0, 3), personas: s.personas.slice(0, 3), attributes: s.attributes, lines: s.lines, variants: s.variants,
   misconceptions: s.misconceptions, partnersAreRetailers: true, size: 200, occShare: 25, perShare: 20, cover: true, seed: 1 };
 
-// best practice, 200 prompts
-let r = E.generate(Object.assign({}, base, { mode: 'bp', weights: E.BEST_PRACTICE }));
+// simplified weighted model, 200 prompts
+let r = E.generate(Object.assign({}, base, { mode: 'swm', weights: E.SIMPLIFIED_WEIGHTS }));
 assert.strictEqual(r.prompts.length, 200, '200 prompts');
 assert.strictEqual(r.cells, 92, '96 core cells minus 4 (partner = retailer × attribute → benefit)');
 assert.strictEqual(r.covered, 92, 'every meaningful core cell covered');
@@ -23,7 +23,7 @@ for (const d of E.DIM_KEYS) for (const k in a[d]) {
 r = E.generate(Object.assign({}, base, { mode: 'equal', weights: E.equalWeights() }));
 assert.strictEqual(r.prompts.length, 200);
 // no competitors / partners → those values are dropped
-r = E.generate(Object.assign({}, base, { mode: 'bp', weights: E.BEST_PRACTICE, competitors: [], partners: [] }));
+r = E.generate(Object.assign({}, base, { mode: 'swm', weights: E.SIMPLIFIED_WEIGHTS, competitors: [], partners: [] }));
 assert(r.prompts.every(p => p.brand === 'O'), 'only own-brand prompts without competitors and partners');
 assert(r.notes.length >= 2, 'notes explain the dropped values');
 // super simple
@@ -37,7 +37,7 @@ assert(E.toCSV(r.prompts).startsWith('"#","Prompt"'));
 const anker = { brand: 'Ankerkraut', category: 'spices', competitors: ['Just Spices', 'Ostmann', 'Kotányi'], partners: ['Rewe', 'Edeka'], partnersAreRetailers: true,
   occasions: ['a summer barbecue'], personas: ['a beginner cook', 'an expert griller'], attributes: ['additive-free seasoning'], lines: ['BBQ rub range'], variants: ['Magic Dust BBQ Rub'],
   misconceptions: ['Ankerkraut still belongs to Nestlé', 'Ankerkraut spice blends are mostly salt', 'Ankerkraut is made in China'],
-  size: 200, occShare: 25, perShare: 20, cover: true, seed: 1, mode: 'bp', weights: E.BEST_PRACTICE };
+  size: 200, occShare: 25, perShare: 20, cover: true, seed: 1, mode: 'swm', weights: E.SIMPLIFIED_WEIGHTS };
 r = E.generate(anker);
 assert.strictEqual(r.covered, 92);
 assert(!r.prompts.some(p => /\ba (Ankerkraut|Ostmann|expert|additive)/.test(p.text)), 'no "a" before a vowel: ' + (r.prompts.find(p => /\ba (Ankerkraut|Ostmann|expert|additive)/.test(p.text)) || {}).text);
@@ -49,7 +49,7 @@ for (const m of anker.misconceptions) {
   assert(hit.every(p => p.brand === 'O' && p.steer === 'prem' && p.subj === 'HF' && p.level === 'BR' && !p.occasion), 'misconception prompts sit in own · premise · hard facts · brand, without occasion');
 }
 assert(!r.prompts.some(p => /Spices spice/i.test(p.text)), 'no "Just Spices spice range"');
-r = E.generate(Object.assign({}, base, { mode: 'bp', weights: E.BEST_PRACTICE }));
+r = E.generate(Object.assign({}, base, { mode: 'swm', weights: E.SIMPLIFIED_WEIGHTS }));
 assert(r.prompts.some(p => /the (Adidas|New Balance|Asics|Hoka|On) running shoe range/.test(p.text)), 'competitor range uses the singular category');
 
 // ---- proposals: sanitising and hand-over link ----

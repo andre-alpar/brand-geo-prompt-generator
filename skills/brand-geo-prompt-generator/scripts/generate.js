@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Branded Prompt Generator for Generative Engine Optimization (GEO): builds a branded prompt set from a research file.
-// Usage: node generate.js <proposals.json> [--out prompts.csv] [--mode bp|equal|simple] [--size 200]
+// Usage: node generate.js <proposals.json> [--out prompts.csv] [--mode swm|equal|simple] [--size 200]
 //                         [--occasion-share 25] [--persona-share 20] [--seed 1]
 // Prints a summary (coverage, achieved vs. target share per dimension) and a link that opens the
 // same proposals in the free web tool. Needs Node 16+; engine.js is the same engine the web tool runs.
@@ -21,7 +21,7 @@ function fail(msg) { console.error('Error: ' + msg); process.exit(1); }
 
 const a = args(process.argv.slice(2));
 if (!a._[0] || a.help) {
-  console.log('Usage: node generate.js <proposals.json> [--out prompts.csv] [--mode bp|equal|simple] [--size 200] [--occasion-share 25] [--persona-share 20] [--seed 1]');
+  console.log('Usage: node generate.js <proposals.json> [--out prompts.csv] [--mode swm|equal|simple] [--size 200] [--occasion-share 25] [--persona-share 20] [--seed 1]');
   process.exit(a._[0] ? 0 : 1);
 }
 let raw;
@@ -29,11 +29,11 @@ try { raw = JSON.parse(fs.readFileSync(a._[0], 'utf8')); } catch (e) { fail('can
 const p = E.sanitizeProposals(raw);
 if (!p.brand) fail('"brand" is missing in ' + a._[0]);
 
-const mode = a.mode || 'bp';
-if (!['bp', 'equal', 'simple'].includes(mode)) fail('--mode must be bp, equal or simple');
+const mode = a.mode === 'bp' ? 'swm' : a.mode || 'swm';
+if (!['swm', 'equal', 'simple'].includes(mode)) fail('--mode must be swm (simplified weighted model), equal or simple');
 const cfg = Object.assign({}, p, {
   mode,
-  weights: mode === 'equal' ? E.equalWeights() : E.BEST_PRACTICE,
+  weights: mode === 'equal' ? E.equalWeights() : E.SIMPLIFIED_WEIGHTS,
   size: +(a.size || 200),
   occShare: +(a['occasion-share'] ?? 25),
   perShare: +(a['persona-share'] ?? 20),

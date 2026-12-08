@@ -10,6 +10,5 @@ link to the license and indicate if changes were made. Suggested credit:
 
 > Branded GEO Prompt Framework by Andre Alpar (andrealpar.com), CC BY 4.0
 
-Not covered: the prompt texts in `data/published-prompts.csv` are quoted from the articles linked in each row and
-remain with their authors. The code (`src/`, `build.js`, `tests/`, `plugin/…/scripts/`, `public/index.html`) is
-under the [MIT License](LICENSE).
+Not covered: the code (`src/`, `build.js`, `tests/`, `skills/…/scripts/`, `public/index.html`) is under the
+[MIT License](LICENSE).

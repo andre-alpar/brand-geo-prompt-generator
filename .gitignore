@@ -12,3 +12,5 @@ node_modules/
 Thumbs.db
 # Andre's decks and other local material
 *.pptx
+# study raw data (prompts and source URLs) stays local, Andre 08.12.2026
+data/published-prompts.csv

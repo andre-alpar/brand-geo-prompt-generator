@@ -1,52 +1,57 @@
 {
- "prompts": 622,
- "articles": 77,
+ "prompts": 802,
+ "customer_prompts": 730,
+ "other_stakeholder_prompts": {
+  "applicants": 33,
+  "investors": 39
+ },
+ "articles": 115,
  "shares_percent": {
   "brand": {
-   "O": 69.3,
-   "C": 7.4,
+   "O": 70.3,
+   "C": 6.8,
    "B": 20.7,
-   "P": 2.6
+   "P": 2.2
   },
   "steer": {
-   "open": 78.8,
-   "pos": 14.1,
-   "neg": 5.9,
+   "open": 77.1,
+   "pos": 16.2,
+   "neg": 5.6,
    "prem": 1.1
   },
   "subj": {
    "HF": 17.6,
-   "VF": 9.2,
-   "ABV": 6.2,
-   "IMG": 12.6,
-   "JDG": 53.5,
-   "CAT": 0.9
+   "VF": 8.7,
+   "ABV": 7.3,
+   "IMG": 12,
+   "JDG": 53.2,
+   "CAT": 1.1
   },
   "level": {
-   "CO": 10.1,
-   "BR": 71.1,
-   "PL": 12.2,
-   "VA": 6.6
+   "CO": 11.2,
+   "BR": 69,
+   "PL": 13.8,
+   "VA": 5.9
   },
   "phase": {
-   "ORI": 20.0,
-   "CON": 66.6,
-   "PUR": 9.5,
-   "USE": 3.9
+   "ORI": 19.9,
+   "CON": 67.4,
+   "PUR": 8.9,
+   "USE": 3.8
   },
   "occ": {
-   "0": 91.0,
-   "1": 9.0
+   "0": 91.5,
+   "1": 8.5
   },
   "per": {
-   "0": 92.9,
-   "1": 7.1
+   "0": 93.3,
+   "1": 6.7
   },
   "fmt": {
-   "K": 28.0,
-   "Q": 72.0
+   "K": 26.7,
+   "Q": 73.3
   }
  },
- "core_cells_covered": 31,
- "note": "Subject shares without overview prompts; purchase phase without other stakeholders. occ/per: share of prompts naming one (1) or not (0)."
+ "core_cells_covered": 34,
+ "note": "All shares refer to the customer prompts (prompts from applicants and investors are counted separately). Subject shares without overview prompts. occ/per: share of prompts naming one (1) or not (0)."
 }
