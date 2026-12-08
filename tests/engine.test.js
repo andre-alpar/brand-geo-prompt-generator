@@ -75,7 +75,7 @@ assert.strictEqual(E.decodeShare(''), null);
 assert.strictEqual(E.decodeShare('#p=' + E.encodeShare({ category: 'no brand' })), null, 'no brand → null');
 
 // ---- skill CLI: generate.js ----
-const skill = path.join(__dirname, '../plugin/skills/brand-geo-prompt-generator');
+const skill = path.join(__dirname, '../skills/brand-geo-prompt-generator');
 const engineCopy = fs.readFileSync(path.join(skill, 'scripts/engine.js'), 'utf8');
 assert(engineCopy.endsWith(fs.readFileSync(path.join(__dirname, '../src/engine.js'), 'utf8')), 'skill engine.js is up to date — run node build.js');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bgp-'));
@@ -100,7 +100,32 @@ const desc = /^description: (.*)$/m.exec(fm)[1];
 assert(desc.length <= 1024, 'description ≤ 1024 characters (' + desc.length + ')');
 assert.strictEqual(/^name: (.*)$/m.exec(fm)[1], 'brand-geo-prompt-generator');
 for (const ref of ['references/framework.md', 'references/research.md', 'scripts/generate.js']) assert(fs.existsSync(path.join(skill, ref)), ref + ' exists');
-for (const f of ['.claude-plugin/marketplace.json', 'plugin/.claude-plugin/plugin.json']) JSON.parse(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'));
+// ---- plugin manifests: ChatGPT / Codex (plugin.json) and Claude Code (marketplace) ----
+const rj = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'));
+const pj = rj('plugin.json'), mk = rj('.claude-plugin/marketplace.json');
+assert.strictEqual(pj.$schema, 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json');
+assert(/^(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(pj.name) && pj.name.length <= 64, 'plugin name is kebab-case');
+const allowed = ['$schema', 'name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords', 'extensions'];
+assert(Object.keys(pj).every(k => allowed.includes(k)), 'only Agent Plugins 1.0.0 keys');
+const ifc = pj.extensions['com.openai'].interface;
+assert(ifc.displayName.length <= 30 && ifc.shortDescription.length <= 30 && ifc.longDescription.length <= 4000 && ifc.developerName.length <= 80, 'listing field limits');
+assert(ifc.defaultPrompt.length <= 3 && ifc.defaultPrompt.every(p => p.length <= 128), 'starter prompts');
+assert(pj.keywords.length <= 25);
+for (const f of [ifc.logo, ifc.composerIcon]) assert(f.startsWith('./') && fs.existsSync(path.join(__dirname, '..', f)), 'icon exists: ' + f);
+assert(!('apps' in pj.extensions['com.openai']) && !('hooks' in pj.extensions['com.openai']), 'no apps or hooks (not allowed in the public directory)');
+const mp = mk.plugins.find(p => p.name === pj.name);
+assert(mp && mp.version === pj.version, 'marketplace and plugin.json agree on name and version');
+mp.skills.forEach(sk => assert(fs.existsSync(path.join(__dirname, '..', sk, 'SKILL.md')), 'marketplace skill path exists: ' + sk));
+assert(/4b\. Without code execution/.test(md), 'skill explains the route without code execution');
+// zips: every entry readable (unix 0644) and the plugin zip has plugin.json at its root
+for (const [z, first] of [['dist/brand-geo-prompt-generator.zip', 'brand-geo-prompt-generator/'], ['dist/brand-geo-prompt-generator-plugin.zip', 'plugin.json']]) {
+  const buf = fs.readFileSync(path.join(__dirname, '..', z));
+  const cdOff = buf.readUInt32LE(buf.length - 6), count = buf.readUInt16LE(buf.length - 12);
+  let o = cdOff; const names = [];
+  for (let i = 0; i < count; i++) { assert.strictEqual(buf.readUInt32LE(o + 38) >>> 16, 0o100644, z + ': file mode 0644'); const nl = buf.readUInt16LE(o + 28); names.push(buf.toString('utf8', o + 46, o + 46 + nl)); o += 46 + nl; }
+  assert(names[0].startsWith(first), z + ' starts with ' + first);
+  assert(names.some(n => n.endsWith('SKILL.md')), z + ' contains SKILL.md');
+}
 
 // ---- built page: every inline script must parse (a broken UI script fails silently in the browser) ----
 const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');

@@ -10,3 +10,5 @@ node_modules/
 .claude/
 .DS_Store
 Thumbs.db
+# Andre's decks and other local material
+*.pptx

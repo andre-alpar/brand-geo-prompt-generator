@@ -12,7 +12,13 @@ Branded GEO Prompt Framework by Andre Alpar. `references/framework.md` explains 
 asks how it works or wants to change the weighting.
 
 The result has three parts: a short research summary, a CSV with the prompt set, and a link that opens the same
-research in the free web tool at andrealpar.com, where the user can adjust weighting and size without Claude.
+research in the free web tool at andrealpar.com, where the user can adjust weighting and size without an AI assistant.
+
+The skill works in two environments. **With code execution** (Claude, Claude Code, Codex and other agents that can
+run Node.js) you run the bundled generator and deliver the CSV yourself. **Without code execution** (for example
+the standard ChatGPT chat, which does not run scripts bundled with plugins) you deliver the research as a JSON block
+that the user pastes into the free web tool, which builds the same prompt set in the browser. Check which one applies
+before step 4: if you have no tool that runs shell commands or code, use the route in step 4b.
 
 ## Workflow
 
@@ -30,8 +36,9 @@ exact phrasing each value must have, because every value is inserted verbatim in
 Use web search when available (3–6 searches are usually enough). Without web search, use your own knowledge
 and say clearly that the proposals are unverified.
 
-Write the result to `proposals.json` in the folder where the CSV should go: the folder the user named, otherwise
-the current working directory (the format is at the end of `references/research.md`).
+With code execution, write the result to `proposals.json` in the folder where the CSV should go: the folder the
+user named, otherwise the current working directory (the format is at the end of `references/research.md`).
+Without code execution, keep it for the JSON block in step 4b.
 
 ### 3. Show the proposals briefly
 
@@ -62,8 +69,23 @@ and a link to the web tool. Use the generator rather than writing prompts yourse
 and the weighting. If a single generated prompt is clearly ungrammatical, you may fix its wording in the CSV as
 long as its path columns stay the same; tell the user what you changed.
 
-If Node.js is not available, skip the CSV: give the user the web tool link (step 5), which builds the same set
-in the browser. To build the link without Node, follow the encoding in `scripts/engine.js` (`encodeShare`).
+If you can run commands but Node.js is missing, use step 4b.
+
+### 4b. Without code execution: hand the research to the web tool
+
+Do not try to write the 200 prompts yourself: without the generator, the coverage and the weighting are not
+guaranteed. Instead give the user:
+
+1. The research as **one JSON code block** in the format of `proposals.json` (end of `references/research.md`),
+   with `brand`, `category`, the lists and `partnersAreRetailers`. Leave out `sources` and `market` here; list the
+   sources in your text instead.
+2. These steps, in your own words: open https://andrealpar.com/brand-geo-prompt-generator/, choose
+   **"Paste research"**, paste the block, then pick the weighting and click **"Build prompt set"**. The web tool runs
+   entirely in the browser, sends nothing anywhere and exports the same CSV as the generator.
+
+Then continue with step 5, leaving out what only the generator produces (the CSV, the coverage numbers, the link).
+Instead of the sample prompts from the CSV, show three or four example prompt *types* the set will contain, e.g. a
+negative question about a product line, a retailer question, a premise prompt with a misconception.
 
 ### 5. Deliver
 

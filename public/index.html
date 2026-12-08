@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brand GEO Prompt Generator (prototype)</title>
-<meta name="description" content="Prototype: build a set of branded prompts for brand management in AI systems — seven dimensions, weighting, about 200 prompts.">
+<title>Brand GEO Prompt Generator by Andre Alpar</title>
+<meta name="description" content="Build a set of about 200 branded prompts to see what AI systems say about a brand: seven dimensions, weighting, CSV export. Free tool by Andre Alpar.">
 <meta name="robots" content="noindex">
 <style>
   :root { --ink:#222; --muted:#6B6A65; --bg:#FAF9F5; --card:#fff; --line:#E3E0D6; --soft:#F1EFE8;
@@ -23,8 +23,9 @@
   .num { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--core); color: #fff; font-size: 15px; align-items: center; justify-content: center; flex: none; }
   .lead { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
   label.f { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-  input[type=text], input[type=number], select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
-  input:focus, select:focus { outline: 2px solid var(--core-soft); border-color: var(--core); }
+  input[type=text], input[type=number], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+  textarea { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--core-soft); border-color: var(--core); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   @media (max-width: 720px) { .row, .row3 { grid-template-columns: 1fr; } header h1 { font-size: 25px; } }
@@ -102,13 +103,13 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="kicker">Brand GEO Prompt Generator · Prototype</div>
+    <div class="kicker">Brand GEO Prompt Generator · by Andre Alpar</div>
     <h1>From a brand to a set of branded prompts</h1>
     <p>Enter a brand, pick what fits, choose a weighting — get a prompt set built on the seven dimensions of the Branded GEO prompt framework.</p>
     <div class="scope" aria-label="Where this tool sits in the cycle">
       <div class="here">1 Prompt set</div><div>2 Evaluate answers</div><div>3 Target vs. actual</div><div>4 Root causes</div><div>5 Action plan</div><div>6 Implementation</div>
     </div>
-    <span class="proto" id="proto">Free tool · research any brand with the free Claude skill</span>
+    <span class="proto" id="proto">Free tool · research any brand with the free Brand GEO Prompt Generator skill</span>
   </div>
 </header>
 
@@ -125,8 +126,14 @@
       <button id="research">Research &amp; propose</button>
       <button class="ghost" id="exNike">Load example: Nike</button>
       <button class="ghost" id="exPurina">Load example: Purina</button>
+      <button class="ghost" id="pasteBtn">Paste research</button>
     </div>
-    <p class="hint" id="researchNote">Proposals are built in for the two examples. For any other brand, add competitors, partners and the rest yourself — or let Claude research the brand with the free <span class="skilllink">Brand GEO Prompt Generator skill</span>: it sends its research back to this page.</p>
+    <p class="hint" id="researchNote">Proposals are built in for the two examples. For any other brand, add competitors, partners and the rest yourself — or let your AI assistant research the brand with the free <span class="skilllink">Brand GEO Prompt Generator skill</span> and paste its research here.</p>
+    <div id="pastePanel" class="hidden">
+      <label class="f" for="pasteBox">Research from the Brand GEO Prompt Generator skill</label>
+      <textarea id="pasteBox" rows="7" spellcheck="false" placeholder='{ "brand": "…", "category": "…", "competitors": ["…"], … }  or a link with #p=…'></textarea>
+      <div class="actions"><button id="pasteGo">Import research</button><span class="hint" id="pasteNote">Paste the JSON block or the link the skill gave you. It stays in your browser.</span></div>
+    </div>
   </section>
 
   <!-- STEP 2 -->
@@ -178,7 +185,7 @@
     <div class="list"><table class="prompts" id="list"></table></div>
   </section>
 </main>
-<footer>Prototype of the Branded GEO prompt framework by Andre Alpar · Example brands are used only as examples; the prompts are questions, not claims. · Shares and the best-practice weighting draw on a pilot study of 622 published branded prompts from 77 articles.</footer>
+<footer>Built on the Branded GEO prompt framework by Andre Alpar · Example brands are used only as examples; the prompts are questions, not claims. · Shares and the best-practice weighting draw on a pilot study of 622 published branded prompts from 77 articles.</footer>
 
 <script>
 // ===== Branded GEO prompt-set engine (pure logic, no DOM) =====
@@ -581,11 +588,29 @@ if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, BES
   function importFromHash() {
     const p = decodeShare(location.hash);
     if (!p) return false;
+    applyProposals(p);
+    return true;
+  }
+  // Research pasted from the skill where it cannot run scripts (e.g. ChatGPT): a JSON block, a link or a bare code
+  function parsePasted(txt) {
+    const t = String(txt || '').trim();
+    if (!t) return null;
+    const a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a >= 0 && b > a) { try { const p = sanitizeProposals(JSON.parse(t.slice(a, b + 1))); return p.brand ? p : null; } catch (e) { /* not JSON, try a link */ } }
+    const m = /#?p=([A-Za-z0-9_-]+)/.exec(t);
+    return decodeShare(m ? m[1] : t.replace(/\s+/g, ''));
+  }
+  function importPasted() {
+    const p = parsePasted($('pasteBox').value);
+    if (!p) { $('pasteNote').textContent = 'That does not look like research from the skill. Paste the whole JSON block (with "brand") or the link.'; return; }
+    applyProposals(p);
+    $('pastePanel').classList.add('hidden');
+  }
+  function applyProposals(p) {
     $('brand').value = p.brand; $('category').value = p.category; $('retail').checked = p.partnersAreRetailers;
     setLists(p, true);
-    $('researchNote').textContent = 'Research for “' + p.brand + '” imported from Claude. Untick what does not fit, add what is missing, then choose a weighting.';
+    $('researchNote').textContent = 'Research for “' + p.brand + '” imported. Untick what does not fit, add what is missing, then choose a weighting.';
     setTimeout(() => $('s2').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-    return true;
   }
   // Link to the skill, if the repository URL is set at build time
   const REPO_URL = 'https://github.com/andre-alpar/brand-geo-prompt-generator';
@@ -604,6 +629,8 @@ if (typeof module !== 'undefined') module.exports = { DIMS, DIM_KEYS, STUDY, BES
     $('s2').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   $('research').onclick = research;
+  $('pasteBtn').onclick = () => { $('pastePanel').classList.toggle('hidden'); if (!$('pastePanel').classList.contains('hidden')) $('pasteBox').focus(); };
+  $('pasteGo').onclick = importPasted;
   $('exNike').onclick = () => { $('brand').value = 'Nike'; $('category').value = ''; research(); };
   $('exPurina').onclick = () => { $('brand').value = 'Purina'; $('category').value = ''; research(); };
 

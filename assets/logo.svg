@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Brand GEO Prompt Generator">
+  <title>Brand GEO Prompt Generator</title>
+  <!-- A morphological box: one value per row, the prompt is the path through it -->
+  <rect width="512" height="512" rx="112" fill="#26215C"/>
+  <g fill="#534AB7">
+    <rect x="96"  y="112" width="64" height="64" rx="16"/><rect x="224" y="112" width="64" height="64" rx="16"/><rect x="352" y="112" width="64" height="64" rx="16"/>
+    <rect x="96"  y="224" width="64" height="64" rx="16"/><rect x="224" y="224" width="64" height="64" rx="16"/><rect x="352" y="224" width="64" height="64" rx="16"/>
+    <rect x="96"  y="336" width="64" height="64" rx="16"/><rect x="224" y="336" width="64" height="64" rx="16"/><rect x="352" y="336" width="64" height="64" rx="16"/>
+  </g>
+  <polyline points="128,144 384,256 256,368" fill="none" stroke="#D85A30" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#FBEDE7">
+    <circle cx="128" cy="144" r="30"/><circle cx="384" cy="256" r="30"/><circle cx="256" cy="368" r="30"/>
+  </g>
+  <g fill="#D85A30">
+    <circle cx="128" cy="144" r="16"/><circle cx="384" cy="256" r="16"/><circle cx="256" cy="368" r="16"/>
+  </g>
+</svg>
