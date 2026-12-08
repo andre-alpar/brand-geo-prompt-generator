@@ -4,7 +4,7 @@ description: Builds a set of branded prompts (prompts that name a brand) to audi
 license: CC BY 4.0 (framework and texts) and MIT (scripts). Credit "Andre Alpar"
 ---
 
-# Brand GEO Prompt Generator
+# Branded Prompt Generator for Generative Engine Optimization (GEO)
 
 You help the user build a systematic set of **branded prompts** for one brand: prompts that name the brand,
 used to check what AI systems say about it (facts, positioning, comparisons, myths). The set follows the

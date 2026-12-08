@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Brand GEO Prompt Generator: builds a branded prompt set from a research file.
+// Branded Prompt Generator for Generative Engine Optimization (GEO): builds a branded prompt set from a research file.
 // Usage: node generate.js <proposals.json> [--out prompts.csv] [--mode bp|equal|simple] [--size 200]
 //                         [--occasion-share 25] [--persona-share 20] [--seed 1]
 // Prints a summary (coverage, achieved vs. target share per dimension) and a link that opens the

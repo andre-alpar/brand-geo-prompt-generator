@@ -1,6 +1,6 @@
 <img src="assets/logo.svg" alt="" width="88" align="right">
 
-# Brand GEO Prompt Generator
+# Branded Prompt Generator for Generative Engine Optimization (GEO)
 
 *By [Andre Alpar](https://andrealpar.com) · built on the open [Agent Skills](https://agentskills.io) standard*
 

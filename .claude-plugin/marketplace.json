@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "brand-geo-prompt-generator",
-      "description": "Builds a branded prompt set (about 200 prompts) to audit what AI systems say about a brand, following the Branded GEO Prompt Framework by Andre Alpar.",
+      "description": "Branded Prompt Generator for Generative Engine Optimization (GEO). Builds a branded prompt set (about 200 prompts) to audit what AI systems say about a brand, following the Branded GEO Prompt Framework by Andre Alpar.",
       "version": "1.1.0",
       "author": { "name": "Andre Alpar", "url": "https://andrealpar.com" },
       "homepage": "https://github.com/andre-alpar/brand-geo-prompt-generator",
