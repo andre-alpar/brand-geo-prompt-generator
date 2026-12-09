@@ -93,7 +93,7 @@ A prompt is one path through a morphological box with seven rows.
 - **All equal:** every value the same share.
 - **Individual** (web tool): set your own weights. The shares from the study are shown for orientation.
 
-**Why 200 prompts?** That covers every meaningful core cell about twice. Going to 300 buys only 2 to 4 percentage points of precision per value, so run the same 200 prompts repeatedly instead. When partners are retailers, “partner × attribute → benefit” drops out (a retailer does not change the product), which leaves 92 cells.
+**Why 200 prompts?** That covers every meaningful core cell about twice. Going to 300 buys only 2 to 4 percentage points of precision per value, so run the same 200 prompts on three days in a row instead. When partners are retailers, “partner × attribute → benefit” drops out (a retailer does not change the product), which leaves 92 cells.
 
 ## The study behind it
 
@@ -106,7 +106,7 @@ The study itself will be in the article on Search Engine Journal.
 The prompt set is step 1 of six. The other steps happen outside this tool:
 
 1. **Prompt set**
-2. **Answers**: run the prompts in the AI systems that matter to you, repeatedly, by hand or with a prompt-tracking tool.
+2. **Answers**: run the prompts in the AI systems that matter to you on three days in a row, then work with the result. The set is not made for months of monitoring in a prompt tracking tool: most prompts name your brand, so a mention rate tells you little. Only the competitor prompts are worth counting.
 3. **Target vs. actual**: compare the answers with what should be said about the brand.
 4. **Causes**: find out which sources the AI systems draw on.
 5. **Measures**: plan content, PR and product data.
